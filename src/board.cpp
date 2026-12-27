@@ -14,7 +14,7 @@ void place_random_num(Board& b)
         break;
     }
 }
-Row push_merge_left(Row r)
+Row push_merge_left(Row r,int* gained)
 {
     for(int i=0;i<4;i++){
         int tmp=i;
@@ -29,6 +29,7 @@ Row push_merge_left(Row r)
         if(r[i]==r[i+1]){
             r[i]*=2;
             r[i+1]=0;
+            if(gained) *gained+=r[i];
         }
     }
 
@@ -62,30 +63,30 @@ Board rotate_ccw(Board b)
     }
     return tmp;
 }
-Board move_up(Board b)
+Board move_up(Board b,int* gained)
 {
     b=rotate_ccw(b);
-    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i]);
+    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i],gained);
     b=rotate_cw(b);
     return b;
 }
-Board move_down(Board b)
+Board move_down(Board b,int* gained)
 {
     b=rotate_cw(b);
-    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i]);
+    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i],gained);
     b=rotate_ccw(b);
     return b;
 }
-Board move_left(Board b)
+Board move_left(Board b,int* gained)
 {
-    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i]);
+    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i],gained);
     return b;
 }
-Board move_right(Board b)
+Board move_right(Board b,int* gained)
 {
     b=rotate_ccw(b);
     b=rotate_ccw(b);
-    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i]);
+    for(int i=0;i<4;i++) b[i]=push_merge_left(b[i],gained);
     b=rotate_cw(b);
     b=rotate_cw(b);
     return b;
