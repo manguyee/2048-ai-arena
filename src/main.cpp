@@ -29,15 +29,6 @@ void place_random_num(Board& b)
         break;
     }
 }
-bool is_game_over(const Board& b)
-{
-    for(int i=0;i<4;i++){
-        for(int j=0;j<4;j++){
-            if(b[i][j]==0) return false;
-        }
-    }
-    return true;
-}
 Row push_merge_left(Row r)
 {
     for(int i=0;i<4;i++){
@@ -49,10 +40,10 @@ Row push_merge_left(Row r)
         }
     }
 
-    for(int i=3;i>0;i--){
-        if(r[i]==r[i-1]){
+    for(int i=0;i<3;i++){
+        if(r[i]==r[i+1]){
             r[i]*=2;
-            r[i-1]=0;
+            r[i+1]=0;
         }
     }
 
@@ -113,6 +104,10 @@ Board move_right(Board b)
     b=rotate_cw(b);
     b=rotate_cw(b);
     return b;
+}
+bool is_game_over(const Board& b)
+{
+    return move_left(b)==b&&move_right(b)==b&&move_up(b)==b&&move_down(b)==b;
 }
 int main()
 {
