@@ -17,7 +17,7 @@ Expectimax took 7.2 seconds for 100 games in GitHub Codespaces.
 - `src/random_player.cpp`: random baseline
 - `src/search_player.cpp`: expectimax search
 
-The expectimax player looks two steps ahead. In Player's turn, it calculates the best score among the four moves(up,down,left,right) and when it comes to create random number, it calculates expected value of the empty spaces(90% of 2, 10% of 4). At the end of the search, it scores board with weighted board that rewards more if the larger number is in the corner, thens plays the move the hightest score
+The expectimax player looks two steps ahead. In Player's turn, it calculates the best score among the four moves(up,down,left,right) and when it comes to create random number, it calculates expected value of the empty spaces(90% of 2, 10% of 4). At the end of the search, it scores board with weighted board that rewards more if the larger number is in the corner, then plays the move the highest score
 
 ## Build and run
 
