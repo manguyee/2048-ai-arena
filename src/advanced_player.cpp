@@ -31,10 +31,7 @@ double chance_value(const Board& b, int depth);
 double best_value(const Board& b, int depth)
 {
     if (depth == 0) return evaluate(b);
-    double best = 0;   // 움직일 수 없으면 0
-    // TODO 1: 네 방향을 각각 move_dir(b, d, nullptr)로 움직여 본다.
-    //         보드가 그대로면 건너뛴다.
-    //         chance_value(움직인 보드, depth - 1) 중 가장 큰 값을 best에 넣는다.
+    double best = 0;   
     for (int d = 0; d < 4; d++) {
         Board next = move_dir(b,d,nullptr);            
         if (next==b) continue;           
@@ -44,22 +41,17 @@ double best_value(const Board& b, int depth)
     return best;
 }
 
-// 새 숫자 차례: 모든 경우의 평균
 double chance_value(const Board& b, int depth)
 {
-    // TODO 2: 빈칸마다 보드를 복사해서
-    //         2를 놓은 보드의 best_value(…, depth)에 0.9를 곱해 더하고
-    //         4를 놓은 보드의 best_value(…, depth)에 0.1을 곱해 더한다.
-    //         마지막에 빈칸 수로 나눠 돌려준다.
     double total = 0;
     int empty = 0;
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
-            if (b[i][j]!=0) continue;       // 빈칸이 아니면 건너뛰기
+            if (b[i][j]!=0) continue;       
             empty++;
-            Board t = b;             // 원본은 두고 복사본에 놓기
+            Board t = b;          
             t[i][j] = 2;
-            total += 0.9 * best_value(t, depth);      // 이다음은 내 차례. depth는 그대로
+            total += 0.9 * best_value(t, depth);      
             t[i][j] = 4;
             total += 0.1 * best_value(t, depth);
         }
@@ -100,7 +92,7 @@ Result play_one_game(int depth)
 
 int main()
 {
-    const int GAMES = 100, DEPTH = 3;
+    const int GAMES = 100, DEPTH = 2;
     long long total = 0;
     int best_score = 0, best_tile = 0, wins = 0;
     auto start = chrono::steady_clock::now();
