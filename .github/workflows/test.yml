@@ -1,0 +1,9 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -Wall -Wextra tests/test.cpp src/board.cpp -o test_board
+      - run: ./test_board
