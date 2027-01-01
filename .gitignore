@@ -3,3 +3,5 @@ test_board
 random_player
 game
 advanced_player
+.vscode/
+*.so
