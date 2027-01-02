@@ -48,7 +48,7 @@ def choose_move(board):
     return best_board, best_gained
 
 
-def play_one_game():
+def play_one_game(learn = True):
     board = [[0] * 4 for _ in range(4)]
     board = game2048.add_random(board)
     board = game2048.add_random(board)
@@ -57,22 +57,39 @@ def play_one_game():
 
     while not game2048.is_game_over(board):
         next_board, gained = choose_move(board)
-        if last is not None:
+        if learn and last is not None:
             update(last, gained + value(next_board))
         score += gained
         last = next_board
         board = game2048.add_random(next_board)
-
-    update(last, 0)   
-    return score
+    if learn:
+        update(last, 0)   
+    best_tile = max(max(row) for row in board)
+    return score,best_tile
 
 
 if __name__ == "__main__":
     start = time.time()
     total = 0
-    for game in range(1, 2001):
-        total += play_one_game()
+    for game in range(1, 5001):
+        score, tile = play_one_game()
+        total += score
         if game % 500 == 0:
             seconds = round(time.time() - start)
             print(game, "games, average:", total / 500, "seconds:", seconds)
             total = 0
+
+ 
+    TESTS = 200
+    total = 0
+    reached = 0
+    best = 0
+    for _ in range(TESTS):
+        score, tile = play_one_game(False)  
+        total += score
+        best = max(best, tile)
+        if tile>=2048:
+            reached+=1
+    print("test average:", total / TESTS)
+    print("best tile:", best)
+    print("reached 2048:", reached, "/", TESTS)

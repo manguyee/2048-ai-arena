@@ -14,8 +14,6 @@ def play_one_game():
             score+=gained
             next_board=game2048.add_random(next_board)
             board=next_board
-        
-
     return score
 
 GAMES = 1000
